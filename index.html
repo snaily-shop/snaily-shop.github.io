@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Snaily Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Детский сайт о домашних улитках: ахатины Уляна и Снейлик, ампулярии Ампуля и Пулька, игры и дневник. Русский, українська, English, Türkçe.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Snaily Shop">
+<meta property="og:description" content="Детский сайт о домашних улитках: ахатины Уляна и Снейлик, ампулярии Ампуля и Пулька, игры и дневник. Русский, українська, English, Türkçe.">
+<meta property="og:url" content="https://snaily-shop.github.io/">
+<meta property="og:image" content="https://snaily-shop.github.io/share.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="scenery" data-scene="garden"></div>
+  <div class="top">
+    <nav class="menu" aria-label="Разделы" data-label="sections">
+      <a href="#snails" data-w="navSnails">Наши улитки</a><a href="#body" data-w="navBody">Как устроена</a><a href="#food" data-w="navFood">Чем кормить</a><a href="#eggs" data-w="navEggs">Кладка</a><a href="#shop" data-w="navShop">Магазин</a><a href="#diary" data-w="navDiary">Дневник</a><a href="#rules" data-w="navRules">Правила</a>
+    </nav>
+    <div class="langs" id="langs" role="group" aria-label="Язык" data-label="language"></div>
+  </div>
+  <div class="title">
+    <h1>Snaily Shop</h1>
+    <p data-w="intro">Магазин Дани, где за улитку платят не деньгами, а заботой. Здесь живут Уляна, Снейлик, Ампуля, Пулька и почти сто малышей.</p>
+    <a class="btn sun" href="#snails" data-w="meet">Познакомиться</a>
+  </div>
+  <button class="star" id="star" type="button" aria-label="Потрогать улитку" data-label="touch"><span class="who"></span><span class="say" id="say" role="status">Нажми на меня!</span></button>
+</header>
+
+<main>
+<section class="band grass hello">
+  <figure class="wrap">
+    <img src="photo/danya.webp" width="480" height="480" alt="Даня" data-alt="ownerAlt">
+    <figcaption><b data-w="ownerHi">Привет, я Даня!</b> <span data-w="ownerText">Это мой сайт и мои улитки. Сейчас подрастают малыши ампулярий. Когда станут большими, отдадим их в добрые руки.</span>
+      <div class="write" id="write" hidden><button class="btn sun" type="button" data-open="dlg-letter" data-w="writeUs">Написать нам</button><small data-w="writeWho">Письма читает Данин папа</small></div></figcaption>
+  </figure>
+</section>
+
+<section class="band grass" id="snails">
+  <div class="wrap">
+    <h2 data-w="navSnails">Наши улитки</h2>
+    <p class="lead" data-w="snailsLead">Четыре с именами и почти сто, на которых имён пока не хватило. Нажми на маленькое фото и увидишь их настоящих.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band sunny" id="body">
+  <div class="wrap">
+    <h2 data-w="bodyTitle">Как устроена улитка</h2>
+    <p class="lead" data-w="bodyLead">Нажимай на точки и узнавай секреты.</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Что рассматриваем" data-label="bodyTabs"></div>
+    <div class="explore">
+      <div class="board" id="board"></div>
+      <div class="note" id="note" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band lime" id="food">
+  <div class="wrap">
+    <h2 data-w="foodTitle">Накорми улитку</h2>
+    <p class="lead" data-w="foodLead">Двенадцать угощений. Что можно ахатине, а что нельзя?</p>
+    <div class="game" id="game-food"></div>
+  </div>
+</section>
+
+<section class="band water" id="eggs">
+  <div class="wrap">
+    <h2 data-w="eggsTitle">История одной кладки</h2>
+    <p class="lead" data-w="eggsLead">Как из розовой грозди получилось почти сто улиток.</p>
+    <div class="story" id="story" tabindex="0" aria-label="Четыре картинки, листай вбок" data-label="eggsAria"></div>
+    <div class="storynav" id="storynav"></div>
+  </div>
+</section>
+
+<section class="band deep" id="shop">
+  <div class="wrap">
+    <div class="front">
+      <div class="stall"><div data-pic="shop"></div><span class="sign">Snaily Shop</span></div>
+      <div>
+        <h2 data-w="shopTitle">Магазин открыт!</h2>
+        <p class="lead" data-w="shopLead">Сегодня на полках малыши ампулярии. Деньги здесь не берут: улитку отдают тому, кто будет хорошо о ней заботиться.</p>
+        <p class="lead" data-w="shopQueue">Звери уже в очереди. Послушай каждого и реши.</p>
+      </div>
+    </div>
+    <div class="game" id="game-homes"></div>
+    <h3 data-w="hundredTitle">А если вырастут все сто?</h3>
+    <p class="lead" data-w="hundredLead">Сейчас малыши с горошину и живут вместе. Но каждый вырастет до пяти сантиметров, и тогда ему нужно хотя бы десять литров воды. В аквариуме как у Дани хватит места только двум.</p>
+    <div class="calc">
+      <label for="count" data-w="howMany">Сколько взрослых улиток?</label>
+      <input type="range" id="count" min="1" max="100" value="100">
+      <p class="sum" id="sum" aria-live="polite"></p>
+      <div class="tanks" id="tanks" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<div class="nightfall">
+<div class="scenery" data-scene="night"></div>
+<section class="band" id="diary">
+  <div class="wrap">
+    <h2 data-w="diaryTitle">Дневник улитковода</h2>
+    <p class="lead" data-w="diaryLead">Учёные всё записывают. Мы тоже.</p>
+    <div class="two">
+      <div>
+        <h3 data-w="rulerTitle">Линейка роста</h3>
+        <div class="ruler" id="ruler"></div>
+        <button class="btn sun needs-db" type="button" data-open="dlg-size" data-w="addSize" hidden>Записать мерку</button>
+      </div>
+      <div>
+        <h3 data-w="logTitle">Что у нас случилось</h3>
+        <ol class="log" id="log"></ol>
+        <button class="btn sun needs-db" type="button" data-open="dlg-day" data-w="addDay" hidden>Добавить запись</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rules">
+  <div class="wrap">
+    <h2 data-w="rulesTitle">Правила хорошего улитковода</h2>
+    <ul class="rules" id="rulelist"></ul>
+    <div class="diploma" id="diploma">
+      <div class="pic" data-pic="graduate"></div>
+      <div>
+        <h3 data-w="diplomaTitle">Диплом улитковода</h3>
+        <p class="name" id="dname"></p>
+        <p id="dtext"></p>
+        <p class="seals"><span id="seal-food" data-w="sealFood">Знаю, чем кормить</span><span id="seal-homes" data-w="sealHomes">Нахожу хороший дом</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big" data-w="footBig">Этот сайт растёт вместе с улитками.</p>
+    <p data-w="footSmall">Что появится здесь дальше, придумывает Даня.</p>
+    <details><summary data-w="facts">Для взрослых: откуда факты</summary><ul id="sources"></ul></details>
+    <p class="family" id="family" hidden><button class="del" type="button" id="door"></button> <span id="door-err" role="alert"></span></p>
+  </div>
+</footer>
+
+<dialog id="dlg-photo" class="photo" aria-labelledby="ph-title">
+  <h3 id="ph-title"></h3>
+  <div class="big"><div id="ph-pic"></div><p id="ph-text" aria-live="polite"></p></div>
+  <div class="row"><button class="btn sun" type="button" data-close data-w="close">Закрыть</button><div class="step" id="ph-step"><button class="round" type="button" data-turn="-1" aria-label="Прошлое фото" data-label="prevPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="#17392f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="ph-num"></span><button class="round" type="button" data-turn="1" aria-label="Следующее фото" data-label="nextPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L17 12L9 20" fill="none" stroke="#17392f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+</dialog>
+
+<dialog id="dlg-name"><form method="dialog">
+  <h3 data-w="askName">Как её зовут?</h3>
+  <label for="f-name" data-w="fName">Имя</label><input id="f-name" type="text" maxlength="24" autocomplete="off">
+  <p class="err" role="alert"></p>
+  <div class="row"><button class="btn sun" type="submit" value="ok" data-w="save">Сохранить</button><button class="btn plain" type="button" data-close data-w="cancel">Отмена</button></div>
+</form></dialog>
+
+<dialog id="dlg-day"><form method="dialog">
+  <h3 data-w="newDay">Новая запись</h3>
+  <label for="f-day" data-w="fDay">Когда</label><input id="f-day" type="date">
+  <label for="f-text" data-w="fText">Что случилось</label><textarea id="f-text" rows="4" maxlength="400"></textarea>
+  <label for="f-icon" data-w="fIcon">Значок</label>
+  <select id="f-icon"><option value="snail" data-w="icSnail">Улитка</option><option value="egg" data-w="icEgg">Кладка</option><option value="food" data-w="icFood">Еда</option><option value="tank" data-w="icTank">Аквариум</option><option value="house" data-w="icHouse">Домик</option><option value="heart" data-w="icHeart">Радость</option></select>
+  <p class="err" role="alert"></p>
+  <div class="row"><button class="btn sun" type="submit" value="ok" data-w="save">Сохранить</button><button class="btn plain" type="button" data-close data-w="cancel">Отмена</button></div>
+</form></dialog>
+
+<dialog id="dlg-size"><form method="dialog">
+  <h3 data-w="newSize">Новая мерка</h3>
+  <label for="f-who" data-w="fWho">Кого измерили</label><select id="f-who"></select>
+  <label for="f-cm" data-w="fCm">Длина раковины, сантиметры</label><input id="f-cm" type="text" inputmode="decimal" maxlength="5" autocomplete="off">
+  <label for="f-when" data-w="fDay">Когда</label><input id="f-when" type="date">
+  <p class="err" role="alert"></p>
+  <div class="row"><button class="btn sun" type="submit" value="ok" data-w="save">Сохранить</button><button class="btn plain" type="button" data-close data-w="cancel">Отмена</button></div>
+</form></dialog>
+
+<dialog id="dlg-letter" aria-labelledby="lt-title"><form method="dialog" novalidate>
+  <h3 id="lt-title" data-w="writeUs">Написать нам</h3>
+  <div id="lt-ask">
+    <label for="f-mail" data-w="fMail">Имейл</label><input id="f-mail" type="email" maxlength="100" autocomplete="email" aria-describedby="lt-why">
+    <p class="hint" id="lt-why" data-w="mailWhy">Твой имейл нужен только для ответа</p>
+    <label for="f-letter" data-w="fLetter">Сообщение</label><textarea id="f-letter" rows="5" maxlength="1000"></textarea>
+    <div class="trap" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="btn sun" id="lt-send" type="submit" value="ok" data-w="send">Отправить</button><button class="btn plain" type="button" data-close data-w="cancel">Отмена</button></div>
+  </div>
+  <div id="lt-done" hidden><p class="done" role="status" tabindex="-1" data-w="letterDone">Спасибо! Письмо улетело</p><div class="row"><button class="btn sun" type="button" data-close data-w="close">Закрыть</button></div></div>
+</form></dialog>
+
+<script src="data.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="firebase-config.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

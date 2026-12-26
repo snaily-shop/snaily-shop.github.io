@@ -1,0 +1,175 @@
+/* Заголовки, кнопки и подписи на четырёх языках: ru, uk, en, tr.
+   Тексты про улиток, игры и дневник лежат в data.js. {n}, {k}, {name} и другие слова в скобках подставляет сайт. */
+window.LANGS = [
+  { id: "ru", name: "Русский", locale: "ru" },
+  { id: "uk", name: "Українська", locale: "uk" },
+  { id: "en", name: "English", locale: "en-GB" },
+  { id: "tr", name: "Türkçe", locale: "tr" }
+];
+window.WORDS = {
+  language: { ru: "Язык", uk: "Мова", en: "Language", tr: "Dil" },
+  sections: { ru: "Разделы", uk: "Розділи", en: "Sections", tr: "Bölümler" },
+  navSnails: { ru: "Наши улитки", uk: "Наші равлики", en: "Our snails", tr: "Salyangozlarımız" },
+  navBody: { ru: "Как устроена", uk: "Як влаштований", en: "How snails work", tr: "Yakından bak" },
+  navFood: { ru: "Чем кормить", uk: "Чим годувати", en: "What they eat", tr: "Ne yer?" },
+  navEggs: { ru: "Кладка", uk: "Кладка", en: "Eggs", tr: "Yumurtalar" },
+  navShop: { ru: "Магазин", uk: "Крамниця", en: "Shop", tr: "Dükkân" },
+  navDiary: { ru: "Дневник", uk: "Щоденник", en: "Diary", tr: "Günlük" },
+  navRules: { ru: "Правила", uk: "Правила", en: "Rules", tr: "Kurallar" },
+
+  intro: {
+    ru: "Магазин Дани, где за улитку платят не деньгами, а заботой. Здесь живут Уляна, Снейлик, Ампуля, Пулька и почти сто малышей.",
+    uk: "Крамниця Дані, де за равлика платять не грошима, а турботою. Тут живуть Уляна, Снейлик, Ампуля, Пулька й майже сто малюків.",
+    en: "Danya’s shop, where you pay for a snail with care, not money. Ulyana, Snailik, Ampulya, Pulka and almost a hundred babies live here.",
+    tr: "Danya’nın dükkânında salyangozlar parayla değil, ilgi ve sevgiyle alınır. Burada Ulyana, Snailik, Ampulya, Pulka ve neredeyse yüz yavru yaşıyor."
+  },
+  meet: { ru: "Познакомиться", uk: "Познайомитися", en: "Meet them", tr: "Tanışalım" },
+  touch: { ru: "Потрогать улитку", uk: "Торкнутися равлика", en: "Touch the snail", tr: "Salyangoza dokun" },
+  tapMe: { ru: "Нажми на меня!", uk: "Натисни на мене!", en: "Tap me!", tr: "Bana dokun!" },
+  starAlt: { ru: "Ахатина Уляна", uk: "Ахатина Уляна", en: "Ulyana the giant snail", tr: "Dev salyangoz Ulyana" },
+
+  /* Хозяин сайта. Фото: photo/danya.webp */
+  ownerAlt: { ru: "Даня", uk: "Даня", en: "Danya", tr: "Danya" },
+  ownerHi: { ru: "Привет, я Даня!", uk: "Привіт, я Даня!", en: "Hi, I’m Danya!", tr: "Merhaba, ben Danya!" },
+  ownerText: {
+    ru: "Это мой сайт и мои улитки. Сейчас подрастают малыши ампулярий. Когда станут большими, отдадим их в добрые руки.",
+    uk: "Це мій сайт і мої равлики. Зараз підростають малюки ампулярій. Коли стануть великими, віддамо їх у добрі руки.",
+    en: "This is my site, and these are my snails. Our baby apple snails are growing up. When they are big, we’ll find them good homes.",
+    tr: "Bu benim sitem, bunlar da benim salyangozlarım. Elma salyangozu yavrularımız büyüyor. Büyüdüklerinde onlara iyi yuvalar bulacağız."
+  },
+
+  /* Письмо с сайта */
+  writeUs: { ru: "Написать нам", uk: "Написати нам", en: "Write to us", tr: "Bize yaz" },
+  writeWho: { ru: "Письма читает Данин папа", uk: "Листи читає Данин тато", en: "Danya’s dad reads the letters", tr: "Mektupları Danya’nın babası okuyor" },
+  fMail: { ru: "Имейл", uk: "Імейл", en: "Email", tr: "E-posta" },
+  mailWhy: { ru: "Твой имейл нужен только для ответа", uk: "Твій імейл потрібен лише для відповіді", en: "We only need your email to write back", tr: "E-postanı yalnızca cevap yazmak için istiyoruz" },
+  fLetter: { ru: "Сообщение", uk: "Повідомлення", en: "Message", tr: "Mesaj" },
+  send: { ru: "Отправить", uk: "Надіслати", en: "Send", tr: "Gönder" },
+  sending: { ru: "Отправляем…", uk: "Надсилаємо…", en: "Sending…", tr: "Gönderiliyor…" },
+  letterDone: { ru: "Спасибо! Письмо улетело", uk: "Дякуємо! Лист полетів", en: "Thank you! Your letter is on its way", tr: "Teşekkürler! Mektubun yola çıktı" },
+  letterFail: { ru: "Не получилось отправить. Попробуй ещё раз попозже", uk: "Не вдалося надіслати. Спробуй ще раз трохи пізніше", en: "Couldn’t send it. Try again a bit later", tr: "Gönderilemedi. Biraz sonra bir daha dene" },
+  needMail: { ru: "Проверь имейл: без него мы не сможем ответить", uk: "Перевір імейл: без нього ми не зможемо відповісти", en: "Check your email: we can’t write back without it", tr: "E-postanı kontrol et: o olmadan cevap yazamayız" },
+  needLetter: { ru: "Напиши хотя бы пару слов", uk: "Напиши хоча б кілька слів", en: "Write at least a few words", tr: "En azından birkaç kelime yaz" },
+
+  snailsLead: {
+    ru: "Четыре с именами и почти сто, на которых имён пока не хватило. Нажми на маленькое фото и увидишь их настоящих.",
+    uk: "Четверо з іменами й майже сто, на яких імен поки не вистачило. Натисни на маленьке фото й побачиш їх справжніх.",
+    en: "Four of them have names. For almost a hundred more, we haven’t got enough names yet. Tap a little photo to see the real snails.",
+    tr: "Dördünün adı var, neredeyse yüz tanesine ise henüz ad yetişmedi. Küçük fotoğrafa dokun, gerçek hâllerini gör."
+  },
+  asleep: { ru: "Спит до весны", uk: "Спить до весни", en: "Asleep till spring", tr: "Bahara kadar uyuyor" },
+  realMe: { ru: "А вот я на самом деле", uk: "А ось я насправді", en: "Here’s the real me", tr: "İşte gerçek ben" },
+  itsMe: { ru: "Это я!", uk: "Це я!", en: "It’s me!", tr: "Bu benim!" },
+  whoAmI: { ru: "А кто я?", uk: "А хто я?", en: "Who am I?", tr: "Ben kimim?" },
+  forReal: { ru: "На самом деле", uk: "Насправді", en: "In real life", tr: "Gerçekte" },
+  openPhoto: { ru: "Открыть настоящее фото: {alt}", uk: "Відкрити справжнє фото: {alt}", en: "Open the real photo: {alt}", tr: "Gerçek fotoğrafı aç: {alt}" },
+  swap: { ru: "А вдруг наоборот?", uk: "А що, як навпаки?", en: "What if it’s the other way round?", tr: "Ya tam tersiyse?" },
+  giveName: { ru: "Дать имя", uk: "Дати ім’я", en: "Give a name", tr: "Ad ver" },
+  changeName: { ru: "Поменять имя", uk: "Змінити ім’я", en: "Change the name", tr: "Adını değiştir" },
+  nameLater: { ru: "Имя придумает {child}", uk: "Ім’я вигадає {child}", en: "{child} will think of a name", tr: "Adını {child} koyacak" },
+
+  bodyTitle: { ru: "Как устроена улитка", uk: "Як влаштований равлик", en: "How a snail works", tr: "Salyangoza yakından bak" },
+  bodyLead: { ru: "Нажимай на точки и узнавай секреты.", uk: "Натискай на точки й відкривай секрети.", en: "Tap the dots and find out the secrets.", tr: "Noktalara dokun, sırları öğren." },
+  bodyTabs: { ru: "Что рассматриваем", uk: "Що розглядаємо", en: "What to look at", tr: "Neye bakıyoruz" },
+  nOfK: { ru: "{n} из {k}", uk: "{n} з {k}", en: "{n} of {k}", tr: "{n} / {k}" },
+  back: { ru: "Назад", uk: "Назад", en: "Back", tr: "Geri" },
+  next: { ru: "Дальше", uk: "Далі", en: "Next", tr: "İleri" },
+
+  foodTitle: { ru: "Накорми улитку", uk: "Нагодуй равлика", en: "Feed the snail", tr: "Salyangozu besle" },
+  foodLead: { ru: "Двенадцать угощений. Что можно ахатине, а что нельзя?", uk: "Дванадцять частувань. Що можна ахатині, а що не можна?", en: "Twelve treats. What can a land snail eat, and what can’t it?", tr: "On iki ikram. Dev salyangoz neyi yiyebilir, neyi yiyemez?" },
+  foodYes: { ru: "Можно", uk: "Можна", en: "It can", tr: "Yiyebilir" },
+  foodNo: { ru: "Нельзя", uk: "Не можна", en: "It can’t", tr: "Yiyemez" },
+  right: { ru: "Верно.", uk: "Угадав!", en: "Right!", tr: "Bildin!" },
+  wrong: { ru: "Не угадал.", uk: "Не вгадав.", en: "Not quite.", tr: "Bilemedin." },
+  result: { ru: "Что получилось?", uk: "Що вийшло?", en: "How did I do?", tr: "Sonuç ne?" },
+  again: { ru: "Сыграть ещё раз", uk: "Зіграти ще раз", en: "Play again", tr: "Tekrar oyna" },
+  myDiploma: { ru: "Мой диплом", uk: "Мій диплом", en: "My diploma", tr: "Diplomam" },
+  foodAll: { ru: "Ни одной ошибки! Улитка сыта и довольна.", uk: "Жодної помилки! Равлик ситий і задоволений.", en: "Not a single mistake! The snail is full and happy.", tr: "Tek bir hata bile yok! Salyangozun karnı tok, keyfi yerinde." },
+  foodSome: { ru: "Улитка сыта. Теперь ты знаешь её меню, а на второй раз получится ещё лучше.", uk: "Равлик ситий. Тепер ти знаєш його меню, а вдруге вийде ще краще.", en: "The snail is full. Now you know its menu, and next time you’ll do even better.", tr: "Salyangozun karnı doydu. Artık menüsünü biliyorsun, bir dahaki sefere daha da iyi olacak." },
+
+  eggsTitle: { ru: "История одной кладки", uk: "Історія однієї кладки", en: "The story of the pink eggs", tr: "Pembe yumurtaların hikâyesi" },
+  eggsLead: { ru: "Как из розовой грозди получилось почти сто улиток.", uk: "Як із рожевого грона вийшло майже сто равликів.", en: "How one pink bunch turned into almost a hundred snails.", tr: "Pembe bir salkımdan neredeyse yüz salyangoz nasıl çıktı?" },
+  eggsAria: { ru: "Четыре картинки, листай вбок", uk: "Чотири картинки, гортай убік", en: "Four pictures, swipe sideways", tr: "Dört resim, yana kaydır" },
+
+  shopTitle: { ru: "Магазин открыт!", uk: "Крамницю відчинено!", en: "The shop is open!", tr: "Dükkân açık!" },
+  shopLead: {
+    ru: "Сегодня на полках малыши ампулярии. Деньги здесь не берут: улитку отдают тому, кто будет хорошо о ней заботиться.",
+    uk: "Сьогодні на полицях малюки ампулярії. Грошей тут не беруть: равлика віддають тому, хто добре про нього дбатиме.",
+    en: "Today there are baby apple snails on the shelves. We don’t take money here: a snail goes to someone who will take good care of it.",
+    tr: "Bugün raflarda elma salyangozu yavruları var. Burada para geçmez: Salyangoz, ona iyi bakacak olana verilir."
+  },
+  shopQueue: { ru: "Звери уже в очереди. Послушай каждого и реши.", uk: "Звірі вже в черзі. Послухай кожного й виріши.", en: "The animals are already queuing. Listen to each one and decide.", tr: "Hayvanlar çoktan sıraya girdi. Hepsini dinle ve karar ver." },
+  homesYes: { ru: "Отдать улитку", uk: "Віддати равлика", en: "Give a snail", tr: "Salyangozu ver" },
+  homesNo: { ru: "Пока нет", uk: "Поки що ні", en: "Not yet", tr: "Şimdilik hayır" },
+  homesEnd: {
+    ru: "Четыре малыша поехали в хорошие дома. Остальные подождут: торопиться нельзя, ведь новый дом — это на всю жизнь.",
+    uk: "Четверо малюків поїхали в добрі домівки. Решта зачекає: поспішати не можна, адже новий дім — це на все життя.",
+    en: "Four babies have gone to good homes. The others will wait: there’s no need to rush, because a new home is for life.",
+    tr: "Dört yavru iyi yuvalara gitti. Diğerleri bekleyecek: Acele etmek olmaz, çünkü yeni yuva bir ömür içindir."
+  },
+  hundredTitle: { ru: "А если вырастут все сто?", uk: "А якщо виростуть усі сто?", en: "What if all hundred grow up?", tr: "Ya yüz yavrunun hepsi büyürse?" },
+  hundredLead: {
+    ru: "Сейчас малыши с горошину и живут вместе. Но каждый вырастет до пяти сантиметров, и тогда ему нужно хотя бы десять литров воды. В аквариуме как у Дани хватит места только двум.",
+    uk: "Зараз малюки завбільшки з горошину й живуть разом. Але кожен виросте до п’яти сантиметрів, і тоді йому потрібно щонайменше десять літрів води. В акваріумі, як у Дані, вистачить місця тільки двом.",
+    en: "Right now the babies are the size of a pea and live together. But each one will grow to five centimetres and then need at least ten litres of water. A tank like Danya’s has room for only two.",
+    tr: "Yavrular şimdi bezelye kadar ve hep birlikte yaşıyor. Ama her biri beş santimetreye kadar büyüyecek ve o zaman en az on litre suya ihtiyacı olacak. Danya’nınki gibi bir akvaryumda yalnızca iki tanesine yer var."
+  },
+  howMany: { ru: "Сколько взрослых улиток?", uk: "Скільки дорослих равликів?", en: "How many grown-up snails?", tr: "Kaç yetişkin salyangoz?" },
+  sum: { ru: "{snails}: это <b>{tanks}</b> и {litres} воды.", uk: "{snails}: це <b>{tanks}</b> і {litres} води.", en: "{snails}: that’s <b>{tanks}</b> and {litres} of water.", tr: "{snails} için <b>{tanks}</b> ve {litres} su gerekir." },
+  snailsN: { ru: { one: "улитка", few: "улитки", many: "улиток" }, uk: { one: "равлик", few: "равлики", many: "равликів" }, en: { one: "snail", other: "snails" }, tr: { other: "salyangoz" } },
+  tanksN: { ru: { one: "аквариум", few: "аквариума", many: "аквариумов" }, uk: { one: "акваріум", few: "акваріуми", many: "акваріумів" }, en: { one: "tank", other: "tanks" }, tr: { other: "akvaryum" } },
+  litresN: { ru: { one: "литр", few: "литра", many: "литров" }, uk: { one: "літр", few: "літри", many: "літрів" }, en: { one: "litre", other: "litres" }, tr: { other: "litre" } },
+
+  diaryTitle: { ru: "Дневник улитковода", uk: "Щоденник равликовода", en: "A snail keeper’s diary", tr: "Salyangoz bakıcısının günlüğü" },
+  diaryLead: { ru: "Учёные всё записывают. Мы тоже.", uk: "Учені все записують. Ми теж.", en: "Scientists write everything down. So do we.", tr: "Bilim insanları her şeyi yazar. Biz de." },
+  rulerTitle: { ru: "Линейка роста", uk: "Лінійка росту", en: "The growth ruler", tr: "Büyüme cetveli" },
+  addSize: { ru: "Записать мерку", uk: "Записати мірку", en: "Add a measurement", tr: "Ölçüm ekle" },
+  logTitle: { ru: "Что у нас случилось", uk: "Що в нас сталося", en: "What’s been happening", tr: "Neler oldu neler" },
+  addDay: { ru: "Добавить запись", uk: "Додати запис", en: "Add an entry", tr: "Kayıt ekle" },
+  cm: { ru: "см", uk: "см", en: "cm", tr: "cm" },
+  delDay: { ru: "Убрать запись", uk: "Прибрати запис", en: "Remove this entry", tr: "Kaydı sil" },
+  delSize: { ru: "Убрать мерку", uk: "Прибрати мірку", en: "Remove this measurement", tr: "Ölçümü sil" },
+  sure: { ru: "Точно убрать?", uk: "Точно прибрати?", en: "Really remove it?", tr: "Silinsin mi?" },
+
+  rulesTitle: { ru: "Правила хорошего улитковода", uk: "Правила доброго равликовода", en: "Rules of a good snail keeper", tr: "İyi bir salyangoz bakıcısının kuralları" },
+  diplomaTitle: { ru: "Диплом улитковода", uk: "Диплом равликовода", en: "Snail keeper’s diploma", tr: "Salyangoz bakıcısı diploması" },
+  diplomaWon: { ru: "Прошёл оба испытания. Улиткам с ним повезло!", uk: "Пройшов обидва випробування. Равликам із ним пощастило!", en: "He passed both tests. Lucky snails!", tr: "İki sınavı da geçti. Ne şanslı salyangozlar!" },
+  diplomaTodo: { ru: "Пройди обе игры, и печати на дипломе станут зелёными.", uk: "Пройди обидві гри, і печатки на дипломі стануть зеленими.", en: "Finish both games, and the stamps on the diploma will turn green.", tr: "İki oyunu da bitir, diplomadaki mühürler yeşile dönsün." },
+  sealFood: { ru: "Знаю, чем кормить", uk: "Знаю, чим годувати", en: "I know what they eat", tr: "Ne yediklerini biliyorum" },
+  sealHomes: { ru: "Нахожу хороший дом", uk: "Знаходжу добрий дім", en: "I find good homes", tr: "İyi yuva buluyorum" },
+
+  footBig: { ru: "Этот сайт растёт вместе с улитками.", uk: "Цей сайт росте разом із равликами.", en: "This website grows together with the snails.", tr: "Bu internet sitesi salyangozlarla birlikte büyüyor." },
+  footSmall: { ru: "Что появится здесь дальше, придумывает Даня.", uk: "Що з’явиться тут далі, вигадує Даня.", en: "Danya decides what comes next.", tr: "Sırada ne olduğuna Danya karar veriyor." },
+  facts: { ru: "Для взрослых: откуда факты", uk: "Для дорослих: звідки факти", en: "For grown-ups: where the facts come from", tr: "Büyükler için: Bilgiler nereden?" },
+
+  signIn: { ru: "Вход для семьи", uk: "Вхід для родини", en: "Family sign-in", tr: "Aile girişi" },
+  signOut: { ru: "Выйти", uk: "Вийти", en: "Sign out", tr: "Çıkış yap" },
+  noSignIn: { ru: "Не получилось войти. Попробуй ещё раз.", uk: "Не вдалося увійти. Спробуй ще раз.", en: "Couldn’t sign in. Try again.", tr: "Giriş yapılamadı. Bir daha dene." },
+  close: { ru: "Закрыть", uk: "Закрити", en: "Close", tr: "Kapat" },
+  prevPhoto: { ru: "Прошлое фото", uk: "Попереднє фото", en: "Previous photo", tr: "Önceki fotoğraf" },
+  nextPhoto: { ru: "Следующее фото", uk: "Наступне фото", en: "Next photo", tr: "Sonraki fotoğraf" },
+  save: { ru: "Сохранить", uk: "Зберегти", en: "Save", tr: "Kaydet" },
+  cancel: { ru: "Отмена", uk: "Скасувати", en: "Cancel", tr: "Vazgeç" },
+  askName: { ru: "Как её зовут?", uk: "Як його звати?", en: "What’s its name?", tr: "Adı ne olsun?" },
+  fName: { ru: "Имя", uk: "Ім’я", en: "Name", tr: "Ad" },
+  newDay: { ru: "Новая запись", uk: "Новий запис", en: "New entry", tr: "Yeni kayıt" },
+  fDay: { ru: "Когда", uk: "Коли", en: "When", tr: "Ne zaman" },
+  fText: { ru: "Что случилось", uk: "Що сталося", en: "What happened", tr: "Ne oldu" },
+  fIcon: { ru: "Значок", uk: "Значок", en: "Icon", tr: "Simge" },
+  icSnail: { ru: "Улитка", uk: "Равлик", en: "Snail", tr: "Salyangoz" },
+  icEgg: { ru: "Кладка", uk: "Кладка", en: "Eggs", tr: "Yumurta" },
+  icFood: { ru: "Еда", uk: "Їжа", en: "Food", tr: "Yemek" },
+  icTank: { ru: "Аквариум", uk: "Акваріум", en: "Tank", tr: "Akvaryum" },
+  icHouse: { ru: "Домик", uk: "Будиночок", en: "House", tr: "Ev" },
+  icHeart: { ru: "Радость", uk: "Радість", en: "Joy", tr: "Sevinç" },
+  newSize: { ru: "Новая мерка", uk: "Нова мірка", en: "New measurement", tr: "Yeni ölçüm" },
+  fWho: { ru: "Кого измерили", uk: "Кого виміряли", en: "Who did you measure", tr: "Kimi ölçtün" },
+  fCm: { ru: "Длина раковины, сантиметры", uk: "Довжина мушлі, сантиметри", en: "Shell length in centimetres", tr: "Kabuk uzunluğu, santimetre" },
+  snail: { ru: "Улитка", uk: "Равлик", en: "Snail", tr: "Salyangoz" },
+  needName: { ru: "Напиши имя.", uk: "Напиши ім’я.", en: "Write a name.", tr: "Bir ad yaz." },
+  needText: { ru: "Напиши, что случилось.", uk: "Напиши, що сталося.", en: "Write what happened.", tr: "Ne olduğunu yaz." },
+  needDay: { ru: "Выбери день.", uk: "Вибери день.", en: "Pick a day.", tr: "Bir gün seç." },
+  needCm: { ru: "Напиши длину числом, например 7,5.", uk: "Напиши довжину числом, наприклад 7,5.", en: "Write the length as a number, like 7.5.", tr: "Uzunluğu sayıyla yaz, örneğin 7,5." },
+  ownerOnly: { ru: "Записывать здесь может только хозяин страницы.", uk: "Записувати тут може лише власник сторінки.", en: "Only the owner of this page can write here.", tr: "Buraya yalnızca sayfanın sahibi yazabilir." },
+  notSaved: { ru: "Не получилось сохранить. Попробуй ещё раз.", uk: "Не вдалося зберегти. Спробуй ще раз.", en: "Couldn’t save it. Try again.", tr: "Kaydedilemedi. Bir daha dene." }
+};
